@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ================= CHECK-IN ================= -->
+<h2>Customer Check-In</h2>
+
+<section class="form-card">
+    <h3>Assign Room</h3>
+
+    <form method="POST" action="{{ url_for('checkin_customer') }}">
+        <label>Customer</label>
+        <select name="customer_id" required>
+            <option value="">Select customer</option>
+
+            {% for customer in customers %}
+                <option value="{{ customer['customer_id'] }}">
+                    {{ customer["full_name"] }} - {{ customer["phone_number"] }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Available Room</label>
+        <select name="room_id" required>
+            <option value="">Select room</option>
+
+            {% for room in vacant_rooms %}
+                <option value="{{ room['room_id'] }}">
+                    Room {{ room["room_number"] }} |
+                    {{ room["room_type"] }} |
+                    Rs. {{ room["price_per_night"] }}/night
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Check-In Date</label>
+        <input type="date" name="check_in_date" required>
+
+        <label>Expected Stay (Days)</label>
+        <input type="number" name="expected_days" min="1" required>
+
+        <button type="submit">Check In</button>
+    </form>
+</section>
+
+<!-- ================= VACANT ROOMS ================= -->
+<section>
+    <h3>Available Rooms</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Room Number</th>
+                <th>Type</th>
+                <th>Price Per Night</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for room in vacant_rooms %}
+                <tr>
+                    <td>{{ room["room_number"] }}</td>
+                    <td>{{ room["room_type"] }}</td>
+                    <td>Rs. {{ "%.2f"|format(room["price_per_night"]) }}</td>
+                    <td>{{ room["status"] }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+{% endblock %}

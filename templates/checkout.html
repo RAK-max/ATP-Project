@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ================= CHECK-OUT ================= -->
+<h2>Customer Check-Out</h2>
+
+<section>
+    <h3>Currently Checked-In Guests</h3>
+
+    {% if checkout_records %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Customer</th>
+                    <th>Room</th>
+                    <th>Room Type</th>
+                    <th>Check-In Date</th>
+                    <th>Expected Stay</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in checkout_records %}
+                    <tr>
+                        <td>{{ record["booking"]["booking_id"] }}</td>
+                        <td>{{ record["customer"]["full_name"] }}</td>
+                        <td>{{ record["room"]["room_number"] }}</td>
+                        <td>{{ record["room"]["room_type"] }}</td>
+                        <td>{{ record["booking"]["check_in_date"] }}</td>
+                        <td>{{ record["booking"]["expected_days"] }} day(s)</td>
+
+                        <td>
+                            <form method="POST"
+                                  action="{{ url_for('checkout_customer', booking_id=record['booking']['booking_id']) }}"
+                                  onsubmit="return confirmCheckout();">
+
+                                <button type="submit" class="checkout-btn">
+                                    Check Out
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+        <p>No guests are currently checked in.</p>
+    {% endif %}
+</section>
+
+{% endblock %}

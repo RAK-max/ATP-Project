@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ================= DASHBOARD ================= -->
+<h2>Hotel Dashboard</h2>
+
+<section class="summary-cards">
+
+    <div class="card">
+        <h3>Total Rooms</h3>
+        <p>{{ total_rooms }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Vacant Rooms</h3>
+        <p>{{ vacant_rooms }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Occupied Rooms</h3>
+        <p>{{ occupied_rooms }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Customers</h3>
+        <p>{{ total_customers }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Revenue</h3>
+        <p>Rs. {{ "%.2f"|format(total_revenue) }}</p>
+    </div>
+
+</section>
+
+<!-- ================= ACTIVE BOOKINGS ================= -->
+<section>
+    <h3>Currently Checked-In Guests</h3>
+
+    {% if active_bookings %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Customer</th>
+                    <th>Room</th>
+                    <th>Check-In Date</th>
+                    <th>Expected Stay</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for booking in active_bookings %}
+                    <tr>
+                        <td>{{ booking["booking_id"] }}</td>
+
+                        <td>
+                            {{ customers[booking["customer_id"]]["full_name"] }}
+                        </td>
+
+                        <td>
+                            {{ rooms[booking["room_id"]]["room_number"] }}
+                        </td>
+
+                        <td>{{ booking["check_in_date"] }}</td>
+                        <td>{{ booking["expected_days"] }} day(s)</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+        <p>No guests are currently checked in.</p>
+    {% endif %}
+</section>
+
+{% endblock %}

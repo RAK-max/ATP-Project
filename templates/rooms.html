@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ================= ROOM MANAGEMENT ================= -->
+<h2>Room Management</h2>
+
+<section class="form-card">
+    <h3>Add New Room</h3>
+
+    <form method="POST" action="{{ url_for('add_room') }}">
+        <label>Room Number</label>
+        <input type="text" name="room_number" required>
+
+        <label>Room Type</label>
+        <select name="room_type" required>
+            <option value="Single">Single</option>
+            <option value="Double">Double</option>
+            <option value="Deluxe">Deluxe</option>
+        </select>
+
+        <label>Price Per Night (Rs.)</label>
+        <input type="number" name="price_per_night" min="1" step="0.01" required>
+
+        <button type="submit">Add Room</button>
+    </form>
+</section>
+
+<!-- ================= ROOM LIST ================= -->
+<section>
+    <h3>All Rooms</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Room ID</th>
+                <th>Room Number</th>
+                <th>Room Type</th>
+                <th>Price Per Night</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for room in rooms %}
+                <tr>
+                    <td>{{ room["room_id"] }}</td>
+                    <td>{{ room["room_number"] }}</td>
+                    <td>{{ room["room_type"] }}</td>
+                    <td>Rs. {{ "%.2f"|format(room["price_per_night"]) }}</td>
+
+                    <td>
+                        <span class="badge {{ 'vacant' if room['status'] == 'Vacant' else 'occupied' }}">
+                            {{ room["status"] }}
+                        </span>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ================= CUSTOMER MANAGEMENT ================= -->
+<h2>Customer Management</h2>
+
+<section class="form-card">
+    <h3>Register New Customer</h3>
+
+    <form method="POST" action="{{ url_for('add_customer') }}">
+        <label>Full Name</label>
+        <input type="text" name="full_name" required>
+
+        <label>Phone Number</label>
+        <input type="text" name="phone_number" required>
+
+        <label>Email</label>
+        <input type="email" name="email">
+
+        <label>ID Proof</label>
+        <input type="text" name="id_proof">
+
+        <label>Address</label>
+        <textarea name="address" rows="3"></textarea>
+
+        <button type="submit">Register Customer</button>
+    </form>
+</section>
+
+<!-- ================= CUSTOMER LIST ================= -->
+<section>
+    <h3>Registered Customers</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>ID Proof</th>
+                <th>Total Bookings</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for customer in customers %}
+                <tr>
+                    <td>{{ customer["customer_id"] }}</td>
+                    <td>{{ customer["full_name"] }}</td>
+                    <td>{{ customer["phone_number"] }}</td>
+                    <td>{{ customer["email"] or "N/A" }}</td>
+                    <td>{{ customer["id_proof"] or "N/A" }}</td>
+                    <td>{{ customer["total_bookings"] }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+{% endblock %}

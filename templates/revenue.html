@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ================= REVENUE REPORT ================= -->
+<h2>Hotel Revenue</h2>
+
+<section class="summary-cards">
+    <div class="card">
+        <h3>Total Revenue</h3>
+        <p>Rs. {{ "%.2f"|format(total_revenue) }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Completed Checkouts</h3>
+        <p>{{ revenue_records|length }}</p>
+    </div>
+</section>
+
+<section>
+    <h3>Completed Bookings</h3>
+
+    {% if revenue_records %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Customer</th>
+                    <th>Room</th>
+                    <th>Check-In</th>
+                    <th>Check-Out</th>
+                    <th>Days Stayed</th>
+                    <th>Total Bill</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in revenue_records %}
+                    <tr>
+                        <td>{{ record["booking"]["booking_id"] }}</td>
+                        <td>{{ record["customer"]["full_name"] }}</td>
+                        <td>{{ record["room"]["room_number"] }}</td>
+                        <td>{{ record["booking"]["check_in_date"] }}</td>
+                        <td>{{ record["booking"]["check_out_date"] }}</td>
+                        <td>{{ record["booking"]["actual_days"] }}</td>
+                        <td>Rs. {{ "%.2f"|format(record["booking"]["total_bill"]) }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+        <p>No completed checkouts yet.</p>
+    {% endif %}
+</section>
+
+{% endblock %}
