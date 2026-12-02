@@ -15,12 +15,35 @@
         <h1>Hotel Reception System</h1>
 
         <nav>
-            <a href="{{ url_for('dashboard') }}">Dashboard</a>
-            <a href="{{ url_for('rooms_page') }}">Rooms</a>
-            <a href="{{ url_for('customers_page') }}">Customers</a>
-            <a href="{{ url_for('checkin_page') }}">Check-In</a>
-            <a href="{{ url_for('checkout_page') }}">Check-Out</a>
-            <a href="{{ url_for('revenue_page') }}">Revenue</a>
+            <a href="{{ url_for('dashboard') }}"
+            class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+            Dashboard
+            </a>
+
+            <a href="{{ url_for('rooms_page') }}"
+            class="{% if request.endpoint == 'rooms_page' %}active{% endif %}">
+            Rooms
+            </a>
+
+            <a href="{{ url_for('customers_page') }}"
+            class="{% if request.endpoint == 'customers_page' %}active{% endif %}">
+            Customers
+            </a>
+
+            <a href="{{ url_for('checkin_page') }}"
+            class="{% if request.endpoint == 'checkin_page' %}active{% endif %}">
+            Check-In
+            </a>
+
+            <a href="{{ url_for('checkout_page') }}"
+            class="{% if request.endpoint == 'checkout_page' %}active{% endif %}">
+            Check-Out
+            </a>
+
+            <a href="{{ url_for('revenue_page') }}"
+            class="{% if request.endpoint == 'revenue_page' %}active{% endif %}">
+            Revenue
+            </a>
         </nav>
     </header>
 
